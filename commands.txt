@@ -1,0 +1,16 @@
+# Commands used in the lab (copy/paste)
+# 1) Generate MD5 hashes from passwords.txt (if you want to recreate hashes)
+awk '{printf "%s\n", $0}' passwords.txt | while read p; do echo -n "$p" | md5sum | awk '{print $1}'; done > hashes.txt
+
+# 2) Hashcat dictionary attack (MD5 = -m 0)
+hashcat -m 0 -a 0 hashes.txt /usr/share/wordlists/rockyou.txt -r /usr/share/hashcat/rules/best64.rule -o cracked.txt
+
+# 3) Show cracked entries
+hashcat --show -m 0 hashes.txt
+
+# 4) Brute-force example (6 lowercase letters)
+hashcat -m 0 -a 3 hashes.txt ?l?l?l?l?l?l -o cracked_bruteforce.txt
+
+# 5) John the Ripper alternative
+john --format=raw-md5 --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt
+john --show --format=raw-md5 hashes.txt

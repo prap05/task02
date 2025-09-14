@@ -1,0 +1,4 @@
+# Do not upload large wordlists or GPU driver configs
+/usr/share/wordlists/rockyou.txt
+*.pot
+*.bin
